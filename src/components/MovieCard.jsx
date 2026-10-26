@@ -8,7 +8,10 @@ function MovieCard({ movie }) {
   return (
     <div className="movie-card">
       <div className="movie-poster">
-        <img src=" {movie.url} "></img>
+        <img
+          src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+          alt={movie.title}
+        ></img>
         <div className="movie-overlay">
           <button className="favorite-btn" onClick={onLike}>
             *
