@@ -234,7 +234,9 @@ function Home() {
               </div>
               <div className="continue-row">
                 {movies.slice(0, 4).map((movie) => (
-                  <article
+                  <Link
+                    to={`/movie/${movie.id}`}
+                    state={{ movie }}
                     className="continue-card"
                     key={`explore-${movie.id}`}
                   >
@@ -253,7 +255,7 @@ function Home() {
                       <h3>{movie.title}</h3>
                       <span>{movie.release_date?.slice(0, 4) || "Movie"}</span>
                     </div>
-                  </article>
+                  </Link>
                 ))}
                 {!movies.length && !loading && (
                   <p className="shelf-empty">

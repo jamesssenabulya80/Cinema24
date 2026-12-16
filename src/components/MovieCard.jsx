@@ -1,12 +1,20 @@
+import { Link } from "react-router-dom";
 import "../css/MovieCard.css";
 
 function MovieCard({ movie }) {
-  function onLike() {
+  function onLike(event) {
+    event.preventDefault();
+    event.stopPropagation();
     alert("clicked");
   }
 
   return (
-    <div className="movie-card">
+    <Link
+      to={`/movie/${movie.id}`}
+      state={{ movie }}
+      className="movie-card"
+      aria-label={`View details for ${movie.title}`}
+    >
       <div className="movie-poster">
         {movie.poster_path ? (
           <img
@@ -19,7 +27,12 @@ function MovieCard({ movie }) {
           </div>
         )}
         <div className="movie-overlay">
-          <button className="favorite-btn" onClick={onLike}>
+          <button
+            type="button"
+            className="favorite-btn"
+            onClick={onLike}
+            aria-label={`Add ${movie.title} to favorites`}
+          >
             🤍
           </button>
         </div>
@@ -28,7 +41,7 @@ function MovieCard({ movie }) {
         <h3> {movie.title} </h3>
         <p>{movie.release_date} </p>
       </div>
-    </div>
+    </Link>
   );
 }
 
