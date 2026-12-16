@@ -16,19 +16,15 @@ function MovieDetails() {
     movie: null,
     error: null,
   });
+  const [trailerOpen, setTrailerOpen] = useState(false);
   const hasRequestForMovie = request.movieId === movieId;
   const movie = movieFromLocation || (hasRequestForMovie ? request.movie : null);
-  const error = hasRequestForMovie ? request.error : null;
+  const error =
+    !movieFromLocation && hasRequestForMovie ? request.error : null;
   const loading = !movie && !error;
 
   useEffect(() => {
     let isCurrent = true;
-
-    if (movieFromLocation) {
-      return () => {
-        isCurrent = false;
-      };
-    }
 
     getMovieDetails(movieId)
       .then((details) => {
@@ -52,6 +48,17 @@ function MovieDetails() {
     };
   }, [movieFromLocation, movieId]);
 
+  useEffect(() => {
+    if (!trailerOpen) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setTrailerOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [trailerOpen]);
+
   const backdropPath = movie?.backdrop_path || movie?.poster_path;
   const backdropImage = backdropPath
     ? `${imageBaseUrl}original${backdropPath}`
@@ -60,6 +67,21 @@ function MovieDetails() {
   const rating = Number.isFinite(movie?.vote_average)
     ? movie.vote_average.toFixed(1)
     : "—";
+  const videos = hasRequestForMovie ? request.movie?.videos?.results || [] : [];
+  const trailer =
+    videos.find(
+      (video) =>
+        video.site === "YouTube" &&
+        video.type === "Trailer" &&
+        video.official,
+    ) ||
+    videos.find(
+      (video) => video.site === "YouTube" && video.type === "Trailer",
+    ) ||
+    videos.find(
+      (video) => video.site === "YouTube" && video.type === "Teaser",
+    );
+  const trailerLoading = !hasRequestForMovie;
 
   return (
     <div className="movie-details">
@@ -98,6 +120,19 @@ function MovieDetails() {
                   <span aria-hidden="true">★</span> {rating} / 10
                 </span>
               </div>
+              <button
+                type="button"
+                className="movie-trailer-button"
+                disabled={trailerLoading || !trailer}
+                onClick={() => setTrailerOpen(true)}
+              >
+                <span aria-hidden="true">▶</span>
+                {trailerLoading
+                  ? "Finding trailer..."
+                  : trailer
+                    ? "Play trailer"
+                    : "Trailer unavailable"}
+              </button>
             </div>
           </section>
           <section className="movie-details-content">
@@ -119,6 +154,43 @@ function MovieDetails() {
             </div>
           </section>
         </>
+      )}
+      {trailerOpen && trailer && (
+        <div
+          className="movie-trailer-backdrop"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setTrailerOpen(false);
+          }}
+        >
+          <section
+            className="movie-trailer-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="movie-trailer-title"
+          >
+            <div className="movie-trailer-header">
+              <h2 id="movie-trailer-title">{movie.title} — Trailer</h2>
+              <button
+                type="button"
+                className="movie-trailer-close"
+                aria-label="Close trailer"
+                autoFocus
+                onClick={() => setTrailerOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="movie-trailer-frame">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&rel=0`}
+                title={`${movie.title} trailer`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </section>
+        </div>
       )}
     </div>
   );

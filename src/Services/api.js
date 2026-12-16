@@ -17,7 +17,7 @@ export const searchMovies = async (query) => {
 
 export const getMovieDetails = async (movieId) => {
   const response = await fetch(
-    `${BASE_URL}/movie/${movieId}?api_key=${API_KEY}`,
+    `${BASE_URL}/movie/${movieId}?api_key=${API_KEY}&append_to_response=videos`,
   );
   if (!response.ok) {
     throw new Error(`Failed to load movie details: ${response.status}`);
