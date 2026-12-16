@@ -16,7 +16,6 @@ function MovieDetails() {
     movie: null,
     error: null,
   });
-  const [trailerOpen, setTrailerOpen] = useState(false);
   const hasRequestForMovie = request.movieId === movieId;
   const movie = movieFromLocation || (hasRequestForMovie ? request.movie : null);
   const error =
@@ -47,17 +46,6 @@ function MovieDetails() {
       isCurrent = false;
     };
   }, [movieFromLocation, movieId]);
-
-  useEffect(() => {
-    if (!trailerOpen) return undefined;
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") setTrailerOpen(false);
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [trailerOpen]);
 
   const backdropPath = movie?.backdrop_path || movie?.poster_path;
   const backdropImage = backdropPath
@@ -120,19 +108,27 @@ function MovieDetails() {
                   <span aria-hidden="true">★</span> {rating} / 10
                 </span>
               </div>
-              <button
-                type="button"
-                className="movie-trailer-button"
-                disabled={trailerLoading || !trailer}
-                onClick={() => setTrailerOpen(true)}
-              >
-                <span aria-hidden="true">▶</span>
-                {trailerLoading
-                  ? "Finding trailer..."
-                  : trailer
-                    ? "Play trailer"
-                    : "Trailer unavailable"}
-              </button>
+              {trailer ? (
+                <a
+                  className="movie-trailer-button"
+                  href={`https://www.youtube.com/watch?v=${encodeURIComponent(trailer.key)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Watch ${movie.title} trailer on YouTube`}
+                >
+                  <span aria-hidden="true">▶</span>
+                  Play trailer
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="movie-trailer-button"
+                  disabled
+                >
+                  <span aria-hidden="true">▶</span>
+                  {trailerLoading ? "Finding trailer..." : "Trailer unavailable"}
+                </button>
+              )}
             </div>
           </section>
           <section className="movie-details-content">
@@ -154,43 +150,6 @@ function MovieDetails() {
             </div>
           </section>
         </>
-      )}
-      {trailerOpen && trailer && (
-        <div
-          className="movie-trailer-backdrop"
-          onClick={(event) => {
-            if (event.target === event.currentTarget) setTrailerOpen(false);
-          }}
-        >
-          <section
-            className="movie-trailer-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="movie-trailer-title"
-          >
-            <div className="movie-trailer-header">
-              <h2 id="movie-trailer-title">{movie.title} — Trailer</h2>
-              <button
-                type="button"
-                className="movie-trailer-close"
-                aria-label="Close trailer"
-                autoFocus
-                onClick={() => setTrailerOpen(false)}
-              >
-                ×
-              </button>
-            </div>
-            <div className="movie-trailer-frame">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(trailer.key)}?autoplay=1&rel=0`}
-                title={`${movie.title} trailer`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            </div>
-          </section>
-        </div>
       )}
     </div>
   );
