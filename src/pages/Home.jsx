@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import MovieCard from "../components/MovieCard";
 import { getPopularMovies, searchMovies } from "../Services/api";
 import "../css/Home.css";
@@ -7,12 +7,14 @@ import "../css/Home.css";
 const imageBaseUrl = "https://image.tmdb.org/t/p/";
 
 function Home() {
+  const location = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [movies, setMovies] = useState([]);
   const [popularMovies, setPopularMovies] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showSearchResults, setShowSearchResults] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   useEffect(() => {
     const loadPopularMovies = async () => {
@@ -31,10 +33,33 @@ function Home() {
     loadPopularMovies();
   }, []);
 
+  useEffect(() => {
+    const handleOpenSearch = () => setMobileSearchOpen(true);
+    window.addEventListener("cinema24:open-mobile-search", handleOpenSearch);
+
+    if (location.state?.openMobileSearch) {
+      handleOpenSearch();
+    }
+
+    return () => {
+      window.removeEventListener(
+        "cinema24:open-mobile-search",
+        handleOpenSearch,
+      );
+    };
+  }, [location.state]);
+
+  useEffect(() => {
+    if (mobileSearchOpen) {
+      document.getElementById("search")?.focus();
+    }
+  }, [mobileSearchOpen, showSearchResults]);
+
   const handleSearch = async (event) => {
     event.preventDefault();
     if (!searchQuery.trim() || loading) return;
 
+    setMobileSearchOpen(false);
     setLoading(true);
     setShowSearchResults(true);
     setError(null);
@@ -125,7 +150,7 @@ function Home() {
             <div className="hero-shade" />
             <form
               onSubmit={handleSearch}
-              className="search-form hero-search"
+              className={`search-form hero-search${mobileSearchOpen ? " is-mobile-search-open" : ""}`}
               role="search"
             >
               <input
@@ -142,6 +167,14 @@ function Home() {
                 disabled={loading}
               >
                 Search
+              </button>
+              <button
+                type="button"
+                className="mobile-search-close"
+                aria-label="Close search"
+                onClick={() => setMobileSearchOpen(false)}
+              >
+                ×
               </button>
             </form>
             <div className="hero-content">
