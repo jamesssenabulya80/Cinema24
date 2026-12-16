@@ -4,9 +4,9 @@ import "../css/Navbar.css";
 function NavBar() {
   return (
     <header className="navbar">
-      <Link to="/" className="navbar-brand" aria-label="StreamPulse home">
+      <Link to="/" className="navbar-brand" aria-label="Cinema24 home">
         <span className="brand-mark" aria-hidden="true">▶</span>
-        <span>STREAM<span className="brand-accent">PULSE</span></span>
+        <span>CINEMA<span className="brand-accent">24</span></span>
       </Link>
       <nav className="navbar-links" aria-label="Main navigation">
         <Link to="/" className="nav-link nav-link-active">Browse</Link>

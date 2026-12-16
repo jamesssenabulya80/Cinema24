@@ -59,7 +59,10 @@ function Home() {
   return (
     <div className="home">
       {showSearchResults ? (
-        <section className="search-results-section" aria-labelledby="results-title">
+        <section
+          className="search-results-section"
+          aria-labelledby="results-title"
+        >
           <form onSubmit={handleSearch} className="search-form" role="search">
             <input
               id="search"
@@ -83,17 +86,27 @@ function Home() {
               setError(null);
             }}
           >
-            Back to Browse
+            Back to Home
           </button>
-          {error && <p className="error-message" role="alert">{error}</p>}
+          {error && (
+            <p className="error-message" role="alert">
+              {error}
+            </p>
+          )}
           {loading ? (
-            <p className="loading" role="status">Finding movies...</p>
+            <p className="loading" role="status">
+              Finding movies...
+            </p>
           ) : (
             <div className="movies-grid">
               {movies.length ? (
-                movies.map((movie) => <MovieCard movie={movie} key={movie.id} />)
+                movies.map((movie) => (
+                  <MovieCard movie={movie} key={movie.id} />
+                ))
               ) : error ? null : (
-                <p className="empty-results">No movies found. Try another search.</p>
+                <p className="empty-results">
+                  No movies found. Try another search.
+                </p>
               )}
             </div>
           )}
@@ -102,11 +115,19 @@ function Home() {
         <>
           <section
             className="hero"
-            style={featuredImage ? { backgroundImage: `url("${featuredImage}")` } : undefined}
+            style={
+              featuredImage
+                ? { backgroundImage: `url("${featuredImage}")` }
+                : undefined
+            }
             aria-label="Featured movie"
           >
             <div className="hero-shade" />
-            <form onSubmit={handleSearch} className="search-form hero-search" role="search">
+            <form
+              onSubmit={handleSearch}
+              className="search-form hero-search"
+              role="search"
+            >
               <input
                 id="search"
                 type="search"
@@ -115,7 +136,11 @@ function Home() {
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
               />
-              <button type="submit" className="search-button" disabled={loading}>
+              <button
+                type="submit"
+                className="search-button"
+                disabled={loading}
+              >
                 Search
               </button>
             </form>
@@ -140,7 +165,10 @@ function Home() {
                 <a className="hero-button hero-button-primary" href="#trending">
                   <span aria-hidden="true">▶</span> Explore movies
                 </a>
-                <Link className="hero-button hero-button-secondary" to="/favorites">
+                <Link
+                  className="hero-button hero-button-secondary"
+                  to="/favorites"
+                >
                   <span aria-hidden="true">＋</span> My list
                 </Link>
               </div>
@@ -150,20 +178,33 @@ function Home() {
               <span />
               <span />
             </div>
-            {loading && <p className="hero-loading" role="status">Loading featured movies...</p>}
+            {loading && (
+              <p className="hero-loading" role="status">
+                Loading featured movies...
+              </p>
+            )}
           </section>
 
-          {error && <p className="error-message home-error" role="alert">{error}</p>}
+          {error && (
+            <p className="error-message home-error" role="alert">
+              {error}
+            </p>
+          )}
 
           <div className="home-shelves" id="collections">
             <section className="shelf" aria-labelledby="keep-exploring-title">
               <div className="shelf-heading">
                 <h2 id="keep-exploring-title">Keep Exploring</h2>
-                <a href="#trending" className="shelf-link">View all</a>
+                <a href="#trending" className="shelf-link">
+                  View all
+                </a>
               </div>
               <div className="continue-row">
                 {movies.slice(0, 4).map((movie) => (
-                  <article className="continue-card" key={`explore-${movie.id}`}>
+                  <article
+                    className="continue-card"
+                    key={`explore-${movie.id}`}
+                  >
                     {movie.backdrop_path || movie.poster_path ? (
                       <img
                         src={`${imageBaseUrl}w780${movie.backdrop_path || movie.poster_path}`}
@@ -171,7 +212,9 @@ function Home() {
                         loading="lazy"
                       />
                     ) : (
-                      <div className="continue-placeholder" aria-hidden="true">▶</div>
+                      <div className="continue-placeholder" aria-hidden="true">
+                        ▶
+                      </div>
                     )}
                     <div className="continue-info">
                       <h3>{movie.title}</h3>
@@ -180,15 +223,23 @@ function Home() {
                   </article>
                 ))}
                 {!movies.length && !loading && (
-                  <p className="shelf-empty">Movies will appear here when available.</p>
+                  <p className="shelf-empty">
+                    Movies will appear here when available.
+                  </p>
                 )}
               </div>
             </section>
 
-            <section className="shelf" id="trending" aria-labelledby="trending-title">
+            <section
+              className="shelf"
+              id="trending"
+              aria-labelledby="trending-title"
+            >
               <div className="shelf-heading">
                 <h2 id="trending-title">Trending Now</h2>
-                <a href="#collections" className="shelf-link">Browse collection</a>
+                <a href="#collections" className="shelf-link">
+                  Browse collection
+                </a>
               </div>
               {loading ? (
                 <p className="shelf-empty">Loading movies...</p>
@@ -210,9 +261,15 @@ function Home() {
 
       <footer className="site-footer">
         <div className="footer-social" aria-label="Social media">
-          <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
-          <a href="https://www.instagram.com/" aria-label="Instagram">◎</a>
-          <a href="https://www.youtube.com/" aria-label="YouTube">▶</a>
+          <a href="https://www.facebook.com/" aria-label="Facebook">
+            f
+          </a>
+          <a href="https://www.instagram.com/" aria-label="Instagram">
+            ◎
+          </a>
+          <a href="https://www.youtube.com/" aria-label="YouTube">
+            ▶
+          </a>
         </div>
         <div className="footer-links">
           <a href="#about">About</a>
@@ -221,7 +278,7 @@ function Home() {
           <a href="#privacy">Privacy</a>
           <a href="mailto:hello@streampulse.example">Contact</a>
         </div>
-        <p>© 2026 StreamPulse</p>
+        <p>© 2026 Cinema24</p>
       </footer>
     </div>
   );

@@ -107,12 +107,12 @@
 }
 
 .hero-button-primary {
-  background: #ff6329;
-  color: #151515;
+  background: #2563eb;
+  color: #fff;
 }
 
 .hero-button-primary:hover {
-  background: #ff7946;
+  background: #3b82f6;
 }
 
 .hero-button-secondary {
@@ -153,8 +153,8 @@
 }
 
 .search-form input:focus {
-  border-color: #ff7040;
-  box-shadow: 0 0 0 2px rgba(255, 112, 64, 0.25);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
 }
 
 .search-form input::placeholder {
@@ -166,8 +166,8 @@
   padding: 0.65rem 0.85rem;
   border: 0;
   border-radius: 5px;
-  background: #ff6329;
-  color: #171717;
+  background: #2563eb;
+  color: #fff;
   font: inherit;
   font-size: 0.9rem;
   font-weight: 700;
@@ -175,7 +175,7 @@
 }
 
 .search-button:hover {
-  background: #ff7946;
+  background: #3b82f6;
 }
 
 .search-button:disabled {
@@ -201,7 +201,7 @@
 }
 
 .hero-pagination .active {
-  background: #ff7138;
+  background: #3b82f6;
 }
 
 .hero-loading {
@@ -243,17 +243,28 @@
 }
 
 .shelf-link:hover {
-  color: #ff7849;
+  color: #60a5fa;
 }
 
-.continue-row,
-.poster-row {
+.continue-row {
   display: flex;
   gap: 1rem;
   overflow-x: auto;
   padding: 0.15rem 0 0.85rem;
-  scrollbar-color: #45464a transparent;
+  scrollbar-color: transparent transparent;
   scrollbar-width: thin;
+}
+
+.continue-row::-webkit-scrollbar-thumb,
+.continue-row::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.poster-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 1rem;
+  padding: 0.15rem 0 0.85rem;
 }
 
 .continue-card {
@@ -308,7 +319,6 @@
 }
 
 .poster-item {
-  flex: 0 0 clamp(135px, 17vw, 190px);
   min-width: 0;
 }
 
@@ -383,7 +393,7 @@
 }
 
 .back-to-browse:hover {
-  border-color: #ff7446;
+  border-color: #3b82f6;
 }
 
 .movies-grid {
@@ -484,10 +494,6 @@
 
   .continue-card {
     flex-basis: 240px;
-  }
-
-  .poster-item {
-    flex-basis: 145px;
   }
 }
 
